@@ -10,6 +10,7 @@ import TodoListInput from '@/shared/components/form/input/TodoListInput';
 import AttachmentsInput from '@/shared/components/form/input/AttachmentsInput';
 import useTaskForm from '@/features/admin/hooks/useTaskForm';
 import Loading from '@/shared/components/ui/Loading';
+import Button from '@/shared/components/ui/Button';
 
 const CreateTaskPage = () => {
   const location = useLocation();
@@ -40,14 +41,14 @@ const CreateTaskPage = () => {
               </h2>
 
               {taskId && (
-                  <button
-                    type="button"
-                    className="flex items-center gap-1.5 text-[13px] font-medium text-muted bg-slate-50 rounded px-3 py-2 border border-slate-200"
-                    onClick={handleBack}
-                  >
-                    <LuArrowLeft className="text-base" />
-                    Back
-                  </button>
+                <button
+                  type="button"
+                  className="flex items-center gap-1.5 text-[13px] font-medium text-muted bg-slate-50 rounded px-3 py-2 border border-slate-200"
+                  onClick={handleBack}
+                >
+                  <LuArrowLeft className="text-base" />
+                  Back
+                </button>
               )}
             </div>
 
@@ -100,20 +101,20 @@ const CreateTaskPage = () => {
             </div>
 
             {/* Due Date */}
-          <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <label className="text-sm font-medium text-muted sm:w-32 shrink-0">
-            Due Date
-          </label>
-          <input
-            className="form-input w-full lg:w-48!"
-            value={taskData.dueDate || ''}
-            min={new Date().toISOString().split('T')[0]}
-            onChange={({ target }) =>
-              handleValueChange('dueDate', target.value)
-            }
-            type="date"
-          />
-        </div>
+            <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+              <label className="text-sm font-medium text-muted sm:w-32 shrink-0">
+                Due Date
+              </label>
+              <input
+                className="form-input w-full lg:w-48!"
+                value={taskData.dueDate || ''}
+                min={new Date().toISOString().split('T')[0]}
+                onChange={({ target }) =>
+                  handleValueChange('dueDate', target.value)
+                }
+                type="date"
+              />
+            </div>
 
             {/* Assign To */}
             <div className="mt-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
@@ -169,28 +170,30 @@ const CreateTaskPage = () => {
 
             {/* Actions */}
             <div className="flex flex-row justify-end mt-7 gap-3">
-              <button
-                className="cancel-btn w-full sm:w-auto"
+              <Button
+                variant='outline'
                 onClick={handleCancel}
+                isLoading={isLoading}
                 disabled={isLoading}
+                className="!w-auto px-5"
               >
                 CANCEL
-              </button>
-
-              <button
-                className="add-btn w-full sm:w-auto"
+              </Button>
+              <Button
                 onClick={handleSubmit}
+                isLoading={isLoading}
                 disabled={isLoading}
+                className="!w-auto px-5"
               >
                 {taskId ? 'UPDATE TASK' : 'CREATE TASK'}
-              </button>
+              </Button>
             </div>
 
           </div>
         </div>
       </div>
 
-  
+
     </DashboardLayout>
   );
 };

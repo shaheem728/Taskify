@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { UserContext } from '@/shared/context/useContext'
 import { registerUser } from '@/features/auth/api/authAPI'
 import toast from 'react-hot-toast';
+import Button from '@/shared/components/ui/Button';
 
 export default function RegisterForm() {
   const [fullName, setFullName] = useState("");
@@ -89,10 +90,14 @@ export default function RegisterForm() {
         required={false}
       />
       {error && <p className='text-red-500 text-xs pb-2.5'>{error}</p>}
-
-      <button disabled={isLoading} className="w-full rounded-xl bg-emerald-400 py-3 font-semibold text-black">
-        {isLoading ? 'Creating account ...' : 'Create a ccount'}
-      </button>
+      <Button
+        type='submit'
+        isLoading={isLoading}
+        disabled={isLoading}
+        className="w-full text-[18px] px-5"
+      >
+        Create a ccount
+      </Button>
     </form>
   );
 }

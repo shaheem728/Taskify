@@ -167,6 +167,22 @@ const updateTask = async (req, res) => {
             task.assignedTo = req.body.assignedTo;
         }
 
+         //Auto-update progress based on checklist completion
+        const completedCount = task.todoChecklist.filter(
+            (item) => item.status === "Completed"
+        ).length;
+        const inProgressCount = task.todoChecklist.filter((item) => item.status === "In Progress").length;
+        const totalItems = task.todoChecklist.length;
+        task.progress = totalItems ? Math.round((completedCount / totalItems) * 100) : 0;
+        //Auto-mark task as completed if all items are checked
+        if (task.progress === 100) {
+            task.status = "Completed";
+        } else if (task.progress > 0 || inProgressCount > 0) {
+            task.status = "In Progress";
+        } else {
+            task.status = "Pending";
+        }
+
         // Save changes to the database
         const updatedTask = await task.save();
 
@@ -192,16 +208,6 @@ const deleteTask = async (req, res) => {
     }
 };
 
-//@desc Update task status
-//@route PATCH /api/tasks/:id/todo
-//@access Private
-const updateTaskCheklist = async (req, res) => {
-    try {
-
-    } catch (error) {
-        return res.status(500).json({ message: 'Server Error', error: error.message });
-    }
-};
 
 //@desc Dashboard Data (Admin only)
 //@route GET /api/dashboard-data
@@ -411,7 +417,6 @@ module.exports = {
     createTask,
     updateTask,
     deleteTask,
-    updateTaskCheklist,
     getDashboardData,
     getUserDashboardData,
     updateTaskStatus,

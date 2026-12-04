@@ -4,6 +4,7 @@ import { validateEmail } from '@/shared/utils/helper'
 import { useNavigate } from 'react-router-dom'
 import { UserContext } from '@/shared/context/useContext'
 import { loginUser } from '@/features/auth/api/authAPI'
+import Button from '@/shared/components/ui/Button';
 
 export default function LoginForm() {
   const [email, setEmail] = useState("")
@@ -79,9 +80,14 @@ export default function LoginForm() {
       />
       {error && <p className='text-red-500 text-xs pb-2.5'>{error}</p>}
 
-      <button disabled={isLoading} className="w-full rounded-xl bg-emerald-400 py-3 font-semibold text-black">
-        {isLoading ? 'Sign in ..' : 'Sign in'}
-      </button>
+      <Button
+        type='submit'
+        isLoading={isLoading}
+        disabled={isLoading}
+        className="w-full text-[18px] px-5"
+      >
+        Sign in
+      </Button>
       <div className="mt-2 flex items-center justify-end">
 
         <button

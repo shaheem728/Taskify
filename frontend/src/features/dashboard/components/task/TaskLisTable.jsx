@@ -23,15 +23,18 @@ const getPriorityBadgeColor = (priority)=>{
       <table className='min-w-full whitespace-nowrap'>
         <thead> 
         <tr className='text-left'>
+          <th className='py-3 px-4 text-gray-800 font-medium text-[13px]'>Sl.No</th>
           <th className='py-3 px-4 text-gray-800 font-medium text-[13px]'>Name</th>
           <th className='py-3 px-4 text-gray-800 font-medium text-[13px]'>Status</th>
           <th className='py-3 px-4 text-gray-800 font-medium text-[13px]'>Priority</th>
           <th className='py-3 px-4 text-gray-800 font-medium text-[13px]'>Created On</th>
+          <th className='py-3 px-4 text-gray-800 font-medium text-[13px]'>Due On</th>
         </tr>
         </thead>
         <tbody>
           {tableData.map((task, index) =>(
             <tr key={task._id} className='border-t border-gray-200'>
+              <td className='py-4 px-4 text-gray-700 text-[13px] '>{index + 1}</td>
               <td className='my-3 mx-4 text-gray-700 text-[13px] line-clamp-1 overflow-hidden'>{task.title}</td>
               <td className='py-4 px-4'>
                 <span className={`px-2 py-1 text-xs rounded inline-block ${getStatusBadgeColor(task.status)}`}>{task.status}</span>
@@ -40,6 +43,7 @@ const getPriorityBadgeColor = (priority)=>{
                 <span className={`px-2 py-1 text-xs rounded inline-block ${getPriorityBadgeColor(task.priority)}`}>{task.priority}</span>
               </td>
               <td className='py-4 px-4 text-gray-700 text-[13px]  text-nowrap '>{task.createdAt ? moment(task.createdAt).format('Do MM YYYY'):'N/A'}</td>
+              <td className='py-4 px-4 text-gray-700 text-[13px]  text-nowrap '>{task.dueDate ? moment(task.dueDate).format('Do MM YYYY'):'N/A'}</td>
             </tr>
           ))}
         </tbody>

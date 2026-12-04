@@ -193,6 +193,14 @@ export default function ForgotPasswordForm() {
           <button type="submit" className="mt-4 w-full rounded-xl bg-emerald-400 py-3 font-semibold text-black">
             Reset Password
           </button>
+          <Button
+            type='submit'
+            // isLoading={isLoading}
+            // disabled={isLoading}
+            className="w-full text-[18px] px-5"
+          >
+            Reset Password
+          </Button>
         </form>
       )}
 

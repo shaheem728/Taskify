@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import axiosInstance from '@/shared/api/axios'
 import { LuUsers } from 'react-icons/lu'
-import { UserCheck, UserPlus } from 'lucide-react'
+import { UserCheck } from 'lucide-react'
 import Modal from '@/shared/components/ui/Modal'
 import { assets } from '@/features/assets/images/assets'
+import UserAvatar from '../../profile/UserAvatar '
 
 const SelectUsers = ({ selectedUsers, setSelectedUsers }) => {
   const [allUsers, setAllUsers] = useState([])
@@ -87,12 +88,7 @@ const SelectUsers = ({ selectedUsers, setSelectedUsers }) => {
                 className='flex items-center gap-2.5 bg-gray-200  rounded-xl px-3 py-2 min-w-0'
               >
                 {/* Avatar */}
-                <img
-                  src={user.profileImageUrl?.trim() || assets.profile_pic}
-                  alt={user.name}
-                  className='w-9 h-9 rounded-full object-cover ring-2 ring-primary/20 flex-shrink-0'
-                  onError={e => { e.target.src = assets.profile_pic }}
-                />
+                <UserAvatar name={user.name} />
                 {/* Info */}
                 <div className='min-w-0'>
                   <p className='text-sm font-semibold text-gray-800  truncate leading-tight'>

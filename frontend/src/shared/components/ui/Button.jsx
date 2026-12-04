@@ -32,15 +32,10 @@ const Button = ({
       className={`${BASE_STYLES} ${VARIANTS[variant] || VARIANTS.default} ${className}`}
       {...rest}
     >
-      {isLoading ? (
-        <Loader2 className='w-4 h-4 animate-spin' />
-      ) : (
-        <>
+        {isLoading && <Loader2 className='w-4 h-4 animate-spin' />}
           {leftIcon && <span className='flex items-center'>{leftIcon}</span>}
           {children}
           {rightIcon && <span className='flex items-center'>{rightIcon}</span>}
-        </>
-      )}
     </button>
   );
 };
