@@ -20,6 +20,7 @@ const CreateTaskPage = () => {
     taskData,
     error,
     isLoading,
+    submitting,
     handleValueChange,
     handleSubmit,
     handleCancel,
@@ -173,16 +174,16 @@ const CreateTaskPage = () => {
               <Button
                 variant='outline'
                 onClick={handleCancel}
-                isLoading={isLoading}
-                disabled={isLoading}
+                isLoading={submitting}
+                disabled={submitting}
                 className="!w-auto px-5"
               >
                 CANCEL
               </Button>
               <Button
                 onClick={handleSubmit}
-                isLoading={isLoading}
-                disabled={isLoading}
+                isLoading={submitting}
+                disabled={submitting}
                 className="!w-auto px-5"
               >
                 {taskId ? 'UPDATE TASK' : 'CREATE TASK'}

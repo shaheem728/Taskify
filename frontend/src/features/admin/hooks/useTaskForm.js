@@ -88,6 +88,7 @@ const useTaskForm = ({ taskId }) => {
         taskData,
         error,
         isLoading,
+        submitting:saveTaskMutation.isPending,
         handleValueChange,
         handleSubmit,
         handleCancel,
