@@ -8,6 +8,7 @@ import ConfirmModal from '@/shared/components/ui/ConfirmModal';
 import { ListChecks, Trash, FileCheck, Plus  } from 'lucide-react';
 import Button from '@/shared/components/ui/Button';
 import useManageTasks from '@/features/admin/hooks/useManageTasks';
+import PageHeader from '@/shared/components/ui/PageHeader';
 
 const ManageTaskPage = () => {
   const {
@@ -27,31 +28,21 @@ const ManageTaskPage = () => {
   return (
     <DashboardLayout activeMenu="Manage Tasks">
       <div className='m-5'>
-            <div className='flex flex-col lg:flex-row lg:items-center justify-between space-y-4 mb-8'>
-            <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-lg bg-primary  text-white">
-                  <FileCheck className="text-2xl" />
-                </div>
-                <div>
-                  <h2 className="text-xl md:text-2xl font-semibold text-slate-900">
-                   Task Management
-                  </h2>
-                  <p className="lg:text-sm text-xs text-slate-700 ">
-                    Create tasks and assign them to team members.
-                  </p>
-                </div>
-              </div>
-            <Button
+           <PageHeader title="Task Management" description="Create tasks and assign them to team members."
+            icon={<FileCheck/>}
+            children={
+              <Button
               onClick={handleCreate}
               leftIcon={<Plus size={16}/>}
               className='w-fit'
             >
                   New Task
             </Button>
-          </div>
+            }
+          />
 
         {tabs?.[0]?.count > 0 && (
-        <div className='w-full max-w-3xl mt-10'>
+        <div className='w-full max-w-3xl '>
         <TaskStatusTabs
           tabs={tabs}
           activeTab={filterStatus}

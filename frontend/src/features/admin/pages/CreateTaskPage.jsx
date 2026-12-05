@@ -174,7 +174,6 @@ const CreateTaskPage = () => {
               <Button
                 variant='outline'
                 onClick={handleCancel}
-                isLoading={submitting}
                 disabled={submitting}
                 className="!w-auto px-5"
               >

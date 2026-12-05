@@ -6,6 +6,7 @@ import TaskCard from '@/shared/components/cards/TaskCard';
 import Loading from '@/shared/components/ui/Loading';
 import useMyTasks from '@/features/user/hooks/useMyTasks';
 import {  FileCheck } from 'lucide-react';
+import PageHeader from '@/shared/components/ui/PageHeader';
 
 const MyTasksPage = () => {
   const {
@@ -20,20 +21,9 @@ const MyTasksPage = () => {
   return (
     <DashboardLayout activeMenu="My Tasks">
       <div className='m-5'>
-              <div className="flex items-center gap-2.5 mb-8">
-                <div className="p-2 rounded-lg bg-primary  text-white">
-                  <FileCheck className="text-2xl" />
-                </div>
-                <div>
-                  <h2 className="text-xl md:text-2xl font-semibold text-slate-900">
-                   My Task
-                  </h2>
-                  <p className="lg:text-sm text-xs text-slate-700">
-                   Manage assigned tasks and keep their statuses up to date.
-                  </p>
-                </div>
-              </div>
-   
+             <PageHeader title="My Task" description="Manage assigned tasks and keep their statuses up to date."
+            icon={<FileCheck />}
+          />
           {tabs?.[0]?.count > 0 && (
         <div className='w-full max-w-3xl mt-10'>
             <TaskStatusTabs

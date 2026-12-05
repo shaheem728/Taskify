@@ -13,6 +13,7 @@ import FilterBar from '@/features/admin/components/FilterBar';
 import AddUserModal from '@/features/admin/components/AddUserModal';
 import DeleteUserModal from '@/features/admin/components/DeleteUserModal';
 import { User } from 'lucide-react';
+import PageHeader from '@/shared/components/ui/PageHeader';
 
 
 const ManageUserPage = () => {
@@ -25,28 +26,18 @@ const ManageUserPage = () => {
     <>
       <DashboardLayout activeMenu="Team Members">
         <div className='m-5'>
-          <div className='flex flex-col lg:flex-row lg:items-center justify-between space-y-4 mb-8'>
-            <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-lg bg-primary  text-white">
-                  <User className="text-2xl" />
-                </div>
-                <div>
-                  <h2 className="text-xl md:text-2xl font-semibold text-slate-900">
-                    Team Members
-                  </h2>
-                  <p className="lg:text-sm text-xs  text-slate-700">
-                    Add and manage team members efficiently.
-                  </p>
-                </div>
-              </div>
-            <Button
-              onClick={createForm.handleOpen}
-              leftIcon={<Plus size={16}/>}
-              className='w-fit'
-            >
-              New Member
-            </Button>
-          </div>
+          <PageHeader title="Team Members" description="Add and manage team members efficiently."
+            icon={<User />}
+            children={
+              <Button
+                onClick={createForm.handleOpen}
+                leftIcon={<Plus size={16} />}
+                className='w-fit'
+              >
+                New Member
+              </Button>
+            }
+          />
 
           <FilterBar
             search={filters.draftFilters.search}

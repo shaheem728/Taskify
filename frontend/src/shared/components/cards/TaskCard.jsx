@@ -38,21 +38,21 @@ const TaskCard = ({
   const getPriorityTagColor = () => {
     switch (priority) {
       case "Low":
-        return 'bg-emerald-500 bg-emerald-50 border border-red-500/10';
+        return 'bg-green-500  border border-green-500/10';
       case "Medium":
-        return 'bg-amber-500 bg-amber-50 border border-amber-500/10';
+        return 'bg-amber-500 border border-amber-500/10';
       default:
-        return 'bg-rose-500 bg-rose-50 border border-rose-500/10';
+        return 'bg-red-500 border border-red-500/10';
     }
   }
   
   const { user } = useContext(UserContext)
   return (
     <div className='bg-blue-50 rounded-xl py-4 shadow-md shadow-gray-100 border border-gray-200/50 w-auto '>
-      <div className='flex justify-between px-4'>
-        <div className='flex gap-3 '>
-        <div className={`text-[11px] font-medium ${getStatusTagColor()} px-4 py-0.5 rounded`}>{status}</div>
-        <div className={`text-[11px] font-medium text-white ${getPriorityTagColor()} px-4 py-0.5 rounded`}>{priority}Priority</div>
+      <div className='flex justify-between px-4 '>
+        <div className='flex gap-3'>
+        <div className={`flex items-center  text-[11px] font-medium ${getStatusTagColor()} px-4 py-0.5 rounded`}>{status}</div>
+        <div className={`flex items-center text-[11px] font-medium text-white  ${getPriorityTagColor()} px-4 py-0.5  rounded`}>{priority} Priority</div>
         </div>
         <div>
             {

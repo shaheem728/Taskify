@@ -14,11 +14,11 @@ const CustomBarChart = ({ data }) => {
     const getBarColor = (entry) => {
         switch (entry?.priority) {
             case 'Low':
-                return '#00BC7D'
+                return '#0ee35c'
             case 'Medium':
-                return '#FF9900'
+                return '#FE9A00'
             case 'High':
-                return '#FF1F57'
+                return '#fb2c36'
             default:
                 return '#00BC7D'
         }

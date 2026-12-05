@@ -10,6 +10,7 @@ import {
   LuUsers,
   LuInfo
 } from 'react-icons/lu';
+import PageHeader from '@/shared/components/ui/PageHeader';
 
 const ReportsPage = () => {
   useUserAuth();
@@ -69,21 +70,9 @@ const ReportsPage = () => {
     <DashboardLayout activeMenu="Reports">
       <div className="m-5">
         {/* Page Header */}
-        <div className="flex flex-col gap-1 mb-8">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-primary  text-white">
-              <LuFileSpreadsheet className="text-2xl" />
-            </div>
-            <div>
-              <h2 className="text-xl md:text-2xl font-semibold text-slate-900">
-                Reports & Exports
-              </h2>
-              <p className="lg:text-sm text-xs text-slate-700">
-                Generate and download real-time Excel spreadsheets for tasks and member performance.
-              </p>
-            </div>
-          </div>
-        </div>
+           <PageHeader title="Reports & Exports" description="Generate and download real-time Excel spreadsheets for tasks and member performance."
+            icon={<LuFileSpreadsheet />}
+          />
 
         {/* Reports Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
