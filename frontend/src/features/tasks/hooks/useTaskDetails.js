@@ -33,7 +33,7 @@ export const useTaskDetail = (taskId, currentUser) => {
             // Rollback to the previous value on error
             queryClient.setQueryData(['taskDetail', taskId], context.previousTask);
             console.error('Error updating todo status', error);
-            toast.error('Failed to update todo');
+            toast.error("Unable to update todo. Please try again.");
         },
         onSuccess: () => {
             toast.success('Todo updated successfully');

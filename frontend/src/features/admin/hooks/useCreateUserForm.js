@@ -73,7 +73,7 @@ const useCreateUserForm = ({ onCreated } = {}) => {
             const message = error.response?.data?.message;
 
             toast.error(
-                message || `Failed to ${isEdit ? 'update' : 'create'} user.`
+                message || `Unable to ${isEdit ? 'update' : 'create'} user. Please try again.`
             );
         },
 

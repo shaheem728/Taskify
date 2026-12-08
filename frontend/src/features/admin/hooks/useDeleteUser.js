@@ -40,7 +40,8 @@ const useDeleteUser = ({ onDeleted } = {}) => {
             const message = error.response?.data?.message;
 
             console.error('Error deleting Member:', message || error.message);
-            toast.error(message || 'Error deleting Member');
+            toast.error(message||"Unable to delete the task. Please try again.");
+
         },
     });
 

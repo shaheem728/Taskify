@@ -59,7 +59,7 @@ const useManageTasks = () => {
 
         onError: (error) => {
             console.error("Error deleting task:", error);
-            toast.error("Failed to delete task");
+            toast.error("Unable to delete the task. Please try again.");
         },
     });
 

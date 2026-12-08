@@ -62,7 +62,7 @@ const useTaskForm = ({ taskId }) => {
 
         onError: (err) => {
             console.error("Error saving task:", err);
-            toast.error("Failed to save task");
+            toast.error("Unable to save the task. Please try again.");
         },
     });
 
